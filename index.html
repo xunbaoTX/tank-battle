@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>坦克大战 Tank Battle</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1a1a1a;
+    color: #eee;
+    font-family: "Segoe UI", Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  h1 { margin-bottom: 8px; color: #f5d442; letter-spacing: 2px; }
+  #hud {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 10px;
+    font-size: 18px;
+  }
+  #hud span { color: #f5d442; }
+  #game-wrap { position: relative; }
+  canvas {
+    background: #2b2b2b;
+    border: 3px solid #555;
+    display: block;
+  }
+  #overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 16px;
+  }
+  #overlay.hidden { display: none; }
+  #overlay h2 { font-size: 34px; color: #f5d442; }
+  #overlay p { font-size: 16px; max-width: 380px; line-height: 1.5; }
+  button {
+    background: #f5d442;
+    color: #1a1a1a;
+    border: none;
+    padding: 12px 28px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  button:hover { background: #ffe45e; }
+  #help { margin-top: 12px; font-size: 13px; color: #999; text-align: center; }
+</style>
+</head>
+<body>
+  <h1>坦克大战</h1>
+  <div id="hud">
+    <div>关卡 <span id="level">1</span></div>
+    <div>得分 <span id="score">0</span></div>
+    <div>生命 <span id="lives">3</span></div>
+    <div>敌人 <span id="enemies">0</span></div>
+  </div>
+  <div id="game-wrap">
+    <canvas id="game" width="640" height="640"></canvas>
+    <div id="overlay">
+      <h2 id="overlay-title">坦克大战</h2>
+      <p id="overlay-text">用方向键 / WASD 移动，空格键开火。保护基地，消灭所有敌方坦克！</p>
+      <button id="start-btn">开始游戏</button>
+    </div>
+  </div>
+  <div id="help">
+    移动：↑ ↓ ← → 或 W A S D &nbsp;·&nbsp; 开火：空格 &nbsp;·&nbsp; 暂停：P
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
